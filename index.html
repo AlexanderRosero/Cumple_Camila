@@ -42,6 +42,14 @@
 
     /* Fondo con la foto de portada en marca de agua solo en la parte superior */
     .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem 1.5rem 3.5rem;
+      position: relative;
       overflow: hidden;
     }
 
@@ -53,11 +61,11 @@
       background-size: cover;
       background-position: center 22%;
       background-repeat: no-repeat;
-      opacity: 0.2;
-      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.42;
+      filter: grayscale(100%) contrast(1.15);
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 65%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 65%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 70%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 70%, rgba(0, 0, 0, 0) 100%);
     }
 
     .watermark-overlay {
@@ -67,7 +75,7 @@
       background:
         radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.2), transparent 44%),
         radial-gradient(circle at 84% 28%, rgba(212, 175, 55, 0.16), transparent 46%),
-        linear-gradient(180deg, rgba(253, 251, 247, 0.45) 0%, rgba(253, 251, 247, 0.35) 55%, var(--bg-ivory) 100%);
+        linear-gradient(180deg, rgba(253, 251, 247, 0.15) 0%, rgba(253, 251, 247, 0.1) 60%, var(--bg-ivory) 100%);
       pointer-events: none;
     }
 
@@ -84,18 +92,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 900;
-    }
-
-    /* Hero / Portada */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4.5rem 1.5rem 3.5rem;
-      position: relative;
     }
 
     .date-badge {
@@ -118,14 +114,16 @@
 
     .hero-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-size: clamp(3rem, 8vw, 5.5rem);
       font-weight: 700;
       line-height: 1.08;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
       margin-bottom: 0.5rem;
+      color: #f5df9c;
+      -webkit-text-fill-color: #f5df9c;
+      -webkit-text-stroke: 1.5px #6e4e08;
+      filter:
+        drop-shadow(0 0 7px rgba(110, 78, 8, 0.85))
+        drop-shadow(0 0 18px rgba(138, 101, 16, 0.55));
     }
 
     .hero-subtitle {
@@ -133,6 +131,11 @@
       font-style: italic;
       font-size: clamp(1.4rem, 3vw, 2.2rem);
       color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-subtitle + .hero-subtitle {
       margin-bottom: 2.2rem;
     }
 
@@ -321,7 +324,8 @@
       background: #efe6d0;
     }
 
-    .polaroid img {
+    .polaroid img,
+    .polaroid video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -329,7 +333,8 @@
       transition: transform 0.5s ease;
     }
 
-    .polaroid:hover img {
+    .polaroid:hover img,
+    .polaroid:hover video {
       transform: scale(1.05);
     }
 
@@ -366,7 +371,8 @@
       position: relative;
     }
 
-    .lightbox-content img {
+    .lightbox-content img,
+    .lightbox-content video {
       max-width: 100%;
       max-height: 76vh;
       border-radius: 12px;
@@ -431,9 +437,8 @@
     <div class="watermark-overlay" aria-hidden="true"></div>
     <div class="date-badge">✦ 18 de Diciembre ✦</div>
     <h1 class="hero-title">Camila</h1>
-	 <p class="hero-subtitle">Feliz Cumpleaños!!</p
+    <p class="hero-subtitle">Feliz Cumpleaños!!</p>
     <p class="hero-subtitle">Un álbum de recuerdos para celebrar tu vida</p>
-	
 
     <div class="cover-frame" onclick="openLightbox(0)" title="Ver portada en pantalla completa">
       <img src="images/PORTADA.jpg" alt="Portada Camila" />
@@ -457,7 +462,7 @@
   <section class="section" id="galeria">
     <div class="section-header">
       <div class="section-label">Momentos Especiales</div>
-     
+      <h2 class="section-title">Nuestra Galería</h2>
       <div class="divider-gold"></div>
     </div>
 
@@ -465,7 +470,7 @@
   </section>
 
   <footer>
-    Con cariño para <span>Camila</span> · 18/12/2026
+    Hecho con cariño para <span>Camila</span> · 18 de Diciembre
   </footer>
 
   <!-- Lightbox -->
@@ -473,7 +478,7 @@
     <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
     <button class="lb-btn lb-prev" onclick="changeSlide(-1)" aria-label="Anterior">&#8249;</button>
     <div class="lightbox-content">
-      <img id="lb-img" src="" alt="" />
+      <div id="lb-media"></div>
       <div class="lightbox-caption" id="lb-caption"></div>
     </div>
     <button class="lb-btn lb-next" onclick="changeSlide(1)" aria-label="Siguiente">&#8250;</button>
@@ -490,26 +495,33 @@
       { src: 'images/foto-6.jpg', caption: 'Sonrisas que iluminan el día' },
       { src: 'images/foto-7.jpg', caption: 'Brindando por muchos años más' },
       { src: 'images/foto-8.jpg', caption: 'Café, charlas y buenos deseos' },
-      { src: 'images/foto-9.jpg', caption: 'Siempre juntas en cada aventura' }
+      { src: 'images/foto-9.jpg', caption: 'Siempre juntas' },
+      { src: 'images/foto-10.jpg', caption: 'Siempre juntas' },
+      { src: 'images/foto-11.jpg', caption: 'Siempre juntas' },
+      { type: 'video', src: 'videos/video-1.mp4', caption: 'Un momento especial 🎥' },
+	  { type: 'video', src: 'videos/video-2.mp4', caption: 'Un momento especial 🎥' }
     ];
 
     const grid = document.getElementById('gallery-grid');
-    photos.slice(1).forEach((photo, idx) => {
+    photos.slice(1).forEach((item, idx) => {
       const card = document.createElement('div');
       card.className = 'polaroid';
       card.onclick = () => openLightbox(idx + 1);
+
+      const media = item.type === 'video'
+        ? `<video src="${item.src}" muted loop playsinline preload="metadata"></video>`
+        : `<img src="${item.src}" alt="${item.caption}" loading="lazy" />`;
+
       card.innerHTML = `
-        <div class="polaroid-img-wrap">
-          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
-        </div>
-        <div class="polaroid-caption">${photo.caption}</div>
+        <div class="polaroid-img-wrap">${media}</div>
+        <div class="polaroid-caption">${item.caption}</div>
       `;
       grid.appendChild(card);
     });
 
     let currentIndex = 0;
     const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
+    const lbMedia = document.getElementById('lb-media');
     const lbCaption = document.getElementById('lb-caption');
 
     function openLightbox(index) {
@@ -520,6 +532,7 @@
 
     function closeLightbox() {
       lightbox.classList.remove('active');
+      lbMedia.innerHTML = '';
     }
 
     function changeSlide(dir) {
@@ -528,9 +541,11 @@
     }
 
     function updateLightbox() {
-      lbImg.src = photos[currentIndex].src;
-      lbImg.alt = photos[currentIndex].caption;
-      lbCaption.textContent = photos[currentIndex].caption;
+      const item = photos[currentIndex];
+      lbMedia.innerHTML = item.type === 'video'
+        ? `<video src="${item.src}" controls autoplay playsinline></video>`
+        : `<img src="${item.src}" alt="${item.caption}" />`;
+      lbCaption.textContent = item.caption;
     }
 
     lightbox.addEventListener('click', (e) => {
@@ -602,3 +617,4 @@
   </script>
 </body>
 </html>
+
