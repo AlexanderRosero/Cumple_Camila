@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Camila | 18 de Diciembre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #fdfbf7;
+      --bg-cream: #f8f3e8;
+      --gold-light: #f3e2b3;
+      --gold-mid: #d4af37;
+      --gold-dark: #9e7b1b;
+      --gold-gradient: linear-gradient(135deg, #b88a1e 0%, #e6c66e 45%, #c59b27 75%, #8f6b14 100%);
+      --text-main: #2e2618;
+      --text-muted: #6e6045;
+      --white: #ffffff;
+      --shadow-gold: 0 18px 45px rgba(158, 123, 27, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Fondo con la foto de portada en marca de agua solo en la parte superior */
+    .hero {
+      overflow: hidden;
+    }
+
+    .watermark-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url('images/PORTADA.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      opacity: 0.4;
+      filter: grayscale(100%) contrast(1.05);
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 65%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.8) 65%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .watermark-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.2), transparent 44%),
+        radial-gradient(circle at 84% 28%, rgba(212, 175, 55, 0.16), transparent 46%),
+        linear-gradient(180deg, rgba(253, 251, 247, 0.45) 0%, rgba(253, 251, 247, 0.35) 55%, var(--bg-ivory) 100%);
+      pointer-events: none;
+    }
+
+    .hero > *:not(.watermark-bg):not(.watermark-overlay) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Canvas de confeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    /* Hero / Portada */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4.5rem 1.5rem 3.5rem;
+      position: relative;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 8px 24px rgba(158, 123, 27, 0.08);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--text-muted);
+      margin-bottom: 2.2rem;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: min(320px, 82vw);
+      padding: 12px;
+      background: linear-gradient(145deg, #fffdf9, #f4ead2);
+      border: 1px solid rgba(197, 155, 39, 0.65);
+      border-radius: 18px;
+      box-shadow: var(--shadow-gold);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      margin-bottom: 2rem;
+    }
+
+    .cover-frame:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(158, 123, 27, 0.22);
+    }
+
+    .cover-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(158, 123, 27, 0.26);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(158, 123, 27, 0.34);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--gold-dark);
+      border: 1px solid rgba(197, 155, 39, 0.65);
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Secciones */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--text-main);
+    }
+
+    .divider-gold {
+      width: 90px;
+      height: 2px;
+      background: var(--gold-gradient);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Dedicatoria */
+    .dedication-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-radius: 22px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-gold);
+      position: relative;
+    }
+
+    .dedication-card::before {
+      content: "✦";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-ivory);
+      color: var(--gold-mid);
+      padding: 0 0.8rem;
+      font-size: 1.3rem;
+    }
+
+    .dedication-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      line-height: 1.75;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+
+    .dedication-sign {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    /* Galería Polaroid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .polaroid {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 14px 14px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      box-shadow: 0 12px 30px rgba(158, 123, 27, 0.12);
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0deg) !important;
+      box-shadow: 0 22px 45px rgba(158, 123, 27, 0.22);
+      border-color: var(--gold-mid);
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.2deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.1deg); }
+
+    .polaroid-img-wrap {
+      overflow: hidden;
+      border-radius: 6px;
+      aspect-ratio: 4 / 3;
+      background: #efe6d0;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid:hover img {
+      transform: scale(1.05);
+    }
+
+    .polaroid-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 22, 12, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 92vw;
+      max-height: 88vh;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 12px;
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-top: 1rem;
+    }
+
+    .lb-btn {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(243, 226, 179, 0.45);
+      color: #fff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .lb-btn:hover { background: rgba(212, 175, 55, 0.5); }
+    .lb-close { top: 20px; right: 24px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem 3.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    footer span {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .dedication-card { padding: 2.2rem 1.4rem; }
+      .lb-prev { left: 10px; }
+      .lb-next { right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="hero">
+    <div class="watermark-bg" aria-hidden="true"></div>
+    <div class="watermark-overlay" aria-hidden="true"></div>
+    <div class="date-badge">✦ 18 de Diciembre ✦</div>
+    <h1 class="hero-title">Camila</h1>
+	 <p class="hero-subtitle">Feliz Cumpleaños!!</p
+    <p class="hero-subtitle">Un álbum de recuerdos para celebrar tu vida</p>
+	
+
+    <div class="cover-frame" onclick="openLightbox(0)" title="Ver portada en pantalla completa">
+      <img src="images/PORTADA.jpg" alt="Portada Camila" />
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="launchConfetti()">✨</button>
+      <a class="btn-outline" href="#galeria">Ver Recuerdos</a>
+    </div>
+  </header>
+
+  <section class="section" id="dedicatoria">
+    <div class="dedication-card">
+      <p class="dedication-text">
+        “Que este nuevo año de vida esté lleno de luz, risas compartidas, sueños cumplidos y momentos que brillen tanto como tú. Gracias por ser una amiga inolvidable, por tu alegría y por cada recuerdo que guardamos en el corazón.”
+      </p>
+      <div class="dedication-sign">Con todo el cariño · Feliz Cumpleaños 💛</div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria">
+    <div class="section-header">
+      <div class="section-label">Momentos Especiales</div>
+     
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <footer>
+    Hecho con cariño para <span>Camila</span> · 18 de Diciembre
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+    <button class="lb-btn lb-prev" onclick="changeSlide(-1)" aria-label="Anterior">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lb-img" src="" alt="" />
+      <div class="lightbox-caption" id="lb-caption"></div>
+    </div>
+    <button class="lb-btn lb-next" onclick="changeSlide(1)" aria-label="Siguiente">&#8250;</button>
+  </div>
+
+  <script>
+    const photos = [
+      { src: 'images/PORTADA.jpg', caption: 'Feliz Cumpleaños, Camila' },
+      { src: 'images/foto-1.jpg', caption: 'Noches de risas y buena compañía ✨' },
+      { src: 'images/foto-2.jpg', caption: 'Energía, equipo y grandes momentos' },
+      { src: 'images/foto-3.jpg', caption: 'Radiante en cada día' },
+      { src: 'images/foto-4.jpg', caption: 'Celebrando la amistad' },
+      { src: 'images/foto-5.jpg', caption: 'Pasión, alegría y brindis inolvidables' },
+      { src: 'images/foto-6.jpg', caption: 'Sonrisas que iluminan el día' },
+      { src: 'images/foto-7.jpg', caption: 'Brindando por muchos años más' },
+      { src: 'images/foto-8.jpg', caption: 'Café, charlas y buenos deseos' },
+      { src: 'images/foto-9.jpg', caption: 'Siempre juntas en cada aventura' }
+    ];
+
+    const grid = document.getElementById('gallery-grid');
+    photos.slice(1).forEach((photo, idx) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid';
+      card.onclick = () => openLightbox(idx + 1);
+      card.innerHTML = `
+        <div class="polaroid-img-wrap">
+          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+        </div>
+        <div class="polaroid-caption">${photo.caption}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    let currentIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+    }
+
+    function changeSlide(dir) {
+      currentIndex = (currentIndex + dir + photos.length) % photos.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      lbImg.src = photos[currentIndex].src;
+      lbImg.alt = photos[currentIndex].caption;
+      lbCaption.textContent = photos[currentIndex].caption;
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Confeti dorado
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#d4af37', '#f3e2b3', '#b88a1e', '#ffffff', '#e6c66e'];
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 140,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3,
+          vy: 2.5 + Math.random() * 4,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.y < canvas.height + 20);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+      }
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(launchConfetti, 500);
+    });
+  </script>
+</body>
+</html>
